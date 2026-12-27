@@ -1,51 +1,23 @@
 const drawer = () => {
-  const menuItems = document.querySelectorAll('.js-menu-item');
   const nav = document.querySelector('.p-nav-full-screen');
-  const openDrawer = document.querySelector('.js-toggle-hamburger');
+  const toggleButton = document.querySelector('.js-toggle-hamburger');
+  if (!nav || !toggleButton) return;
 
-  function showNav() {
-    if (!nav || !openDrawer) return;
-    nav.classList.add('is-show');
-    document.body.classList.add('is-fixed');
-    openDrawer.classList.add('is-active');
-  }
+  const setNavVisible = (isVisible) => {
+    nav.classList.toggle('is-show', isVisible);
+    document.body.classList.toggle('is-fixed', isVisible);
+    toggleButton.classList.toggle('is-active', isVisible);
+  };
 
-  function hideNav() {
-    if (!nav || !openDrawer) return;
-    nav.classList.remove('is-show');
-    document.body.classList.remove('is-fixed');
-    openDrawer.classList.remove('is-active');
-  }
-  function toggleNav() {
-    if (!nav || !openDrawer) return;
-
-    const isNavVisible = nav.classList.contains('is-show');
-
-    if (isNavVisible) {
-      hideNav();
-    } else {
-      showNav();
-    }
-  }
-
-  menuItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      toggleNav();
-    });
+  toggleButton.addEventListener('click', () => {
+    setNavVisible(!nav.classList.contains('is-show'));
   });
 
-  openDrawer.addEventListener('click', () => {
-    toggleNav();
-  });
-
-  nav.addEventListener('click', () => {
-    toggleNav();
-  });
+  // メニュー内のリンクも背景も、クリックされたら閉じる
+  nav.addEventListener('click', () => setNavVisible(false));
 
   // リサイズ時にナビゲーションを閉じる
-  window.addEventListener('resize', () => {
-    hideNav();
-  });
+  window.addEventListener('resize', () => setNavVisible(false));
 };
 
 export default drawer;
