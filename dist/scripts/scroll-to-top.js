@@ -1,29 +1,22 @@
 const scrollToTop = () => {
-  function createScrollToTopElement() {
-    const scrollToTopElement = document.createElement('a');
-    scrollToTopElement.href = '#';
-    scrollToTopElement.classList.add('p-scroll-to-top');
-    scrollToTopElement.classList.add('is-hidden');
-    scrollToTopElement.innerHTML = '<span><span>Top</span></span>';
-    document.body.appendChild(scrollToTopElement);
-    return scrollToTopElement;
-  }
-
   // トップに戻るバッジを作成して初期化
-  const scrollArrowElement = createScrollToTopElement();
+  const scrollToTopElement = document.createElement('a');
+  scrollToTopElement.href = '#';
+  scrollToTopElement.classList.add('p-scroll-to-top', 'is-hidden');
+  scrollToTopElement.innerHTML = '<span><span>Top</span></span>';
+  document.body.appendChild(scrollToTopElement);
 
   function hideScrollToTop() {
-    scrollArrowElement.classList.remove('is-show');
+    scrollToTopElement.classList.remove('is-show');
     setTimeout(() => {
-      scrollArrowElement.classList.add('is-hidden');
+      scrollToTopElement.classList.add('is-hidden');
     }, 200);
   }
 
   function showScrollToTop() {
-    document.body.appendChild(scrollArrowElement);
-    scrollArrowElement.classList.add('is-show');
+    scrollToTopElement.classList.add('is-show');
     setTimeout(() => {
-      scrollArrowElement.classList.remove('is-hidden');
+      scrollToTopElement.classList.remove('is-hidden');
     }, 200);
   }
 

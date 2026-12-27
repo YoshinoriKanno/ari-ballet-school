@@ -3,7 +3,6 @@ const scrollArrow = () => {
     const scrollArrowElement = document.createElement('div');
     scrollArrowElement.classList.add('p-scroll-arrow');
     scrollArrowElement.innerHTML = 'Scroll';
-    document.body.appendChild(scrollArrowElement);
     document.querySelector('.js-scroll-arrow').appendChild(scrollArrowElement);
     scrollArrowElement.classList.add('is-show');
     return scrollArrowElement;
@@ -19,7 +18,6 @@ const scrollArrow = () => {
 
   function showScrollArrow() {
     document.body.appendChild(scrollArrowElement);
-    // document.getElementById('kv').appendChild(scrollArrowElement);
     setTimeout(() => {
       scrollArrowElement.classList.add('is-show');
     }, 10);

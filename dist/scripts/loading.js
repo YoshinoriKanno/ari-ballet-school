@@ -3,7 +3,7 @@ function noscroll(e) {
 }
 document.addEventListener('touchmove', noscroll, { passive: false });
 document.addEventListener('wheel', noscroll, { passive: false });
-window.onload = function () {
+window.addEventListener('load', () => {
   const spinner = document.getElementById('loading');
   if (!spinner) {
     return;
@@ -11,4 +11,4 @@ window.onload = function () {
   spinner.classList.add('loaded');
   document.removeEventListener('touchmove', noscroll);
   document.removeEventListener('wheel', noscroll);
-};
+});
