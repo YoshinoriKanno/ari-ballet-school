@@ -12,9 +12,8 @@ Node is pinned to 18.16.0 via Volta.
 npm run watch            # Sass + Tailwind watchers together
 npm run format           # eslint --fix, prettier and stylelint --fix over dist/ and src/ (modifies files)
 
-# One-off builds (no npm script exists for these)
-npx sass --no-source-map src/styles/:dist/styles/
-npx tailwindcss -i ./src/tailwindcss-input.css -o ./dist/styles/tailwind.css
+npm run build            # One-off build of both stylesheets, formatted like the committed files
+npm run lint             # eslint and stylelint without modifying files
 
 # Check a single file without modifying it
 npx eslint dist/scripts/drawer.js
@@ -31,9 +30,8 @@ There is no dev server script. The VS Code Live Server port is set to 5502. Serv
 
 - Edit directly: `dist/index.html`, `dist/scripts/*.js`, `dist/images/`
 - Generated, do not edit: `dist/styles/style.css` (from `src/styles/`) and `dist/styles/tailwind.css` (from `src/tailwindcss-input.css`)
-- Vendored: `dist/scripts/match-height.js`, `dist/styles/micromodal.css`
 
-Commit the regenerated CSS along with SCSS changes. Raw Sass output differs in formatting from the committed `style.css`, which has been through `npm run format`; run it after building to keep diffs small.
+Commit the regenerated CSS along with SCSS changes. `npm run watch` writes raw Sass output, which differs in formatting from the committed `style.css`; run `npm run build` before committing to keep diffs small.
 
 `tailwind.css` only contains classes found in `dist/**/*.{html,js}`, so rebuild it after using a new utility class.
 
@@ -42,17 +40,17 @@ Commit the regenerated CSS along with SCSS changes. Raw Sass output differs in f
 ## Styles
 
 - FLOCSS layout: `foundation/`, `layout/` (`l-`), `object/component/` (`c-`), `object/project/` (`p-`), `object/utility/` (`u-`). State classes are `is-*`; JS hooks are `js-*`.
-- New partials must be added to `src/styles/style.scss` by hand. Several utility partials are commented out there and are not compiled.
+- New partials must be added to `src/styles/style.scss` by hand.
 - Styles are mobile-first. Use `@include mq-cdt(tablet)` etc. for media queries. Breakpoints are defined twice, in `$breakpoints-cdt` (`foundation/_variables.scss`) and in `tailwind.config.js` `screens`; keep them in sync. Tailwind's default `sm`/`md`/`lg` do not exist here; use `tablet:`, `laptop:` and so on.
 - `tailwind.css` loads after `style.css`, so its preflight and utilities win over SCSS rules of equal specificity.
 - Styles shared by the kids and adult class sections live in `object/project/_project.scss` under `.p-classes`, not in the per-section partials.
 
 ## Scripts
 
-Third-party libraries (GSAP with ScrollTrigger, SplitType, Micromodal) come from CDN `<script>` tags in `index.html` and are used as globals. There are two kinds of local script:
+Third-party libraries (GSAP with ScrollTrigger, SplitType) come from CDN `<script>` tags in `index.html` and are used as globals. There are two kinds of local script:
 
-- `script.js` is the ES module entry point. It imports and calls default-exported init functions (`drawer.js`, `scroll-arrow.js`, `scroll-to-top.js`). `set-body-padding.js` follows the same pattern but is not currently imported.
-- `loading.js` and `gsap.js` are classic scripts. `loading.js` runs in `<head>` and blocks scrolling until `window.onload`. `gsap.js` holds all scroll-driven animation and must come after the CDN tags.
+- `script.js` is the ES module entry point. It imports and calls default-exported init functions (`drawer.js`, `scroll-arrow.js`, `scroll-to-top.js`).
+- `loading.js` and `gsap.js` are classic scripts. `loading.js` runs in `<head>` and blocks scrolling until the window `load` event. `gsap.js` holds all scroll-driven animation and must come after the CDN tags.
 
 Animations are bound by class name, so renaming one of these in the HTML silently breaks its effect: `.p-hero` (pin and clip), `.p-header-sticky`, `.p-nav__list`, `.l-negative--parallax img`, `.c-heading-h2` (split into characters), `.cls-1` (hero logo SVG paths).
 
