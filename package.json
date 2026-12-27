@@ -1,13 +1,17 @@
 {
-  "name": "static-site-template",
+  "name": "ari-ballet-school",
   "version": "1.0.0",
-  "description": "Static Site Template description",
-  "main": "index.js",
+  "private": true,
+  "description": "Ari Ballet School website",
   "scripts": {
     "watch": "npm run watch:sass & npm run watch:tailwindcss",
-    "watch:tailwindcss": "npx tailwindcss -i ./src/tailwindcss-input.css -o ./dist/styles/tailwind.css --watch",
+    "watch:tailwindcss": "tailwindcss -i ./src/tailwindcss-input.css -o ./dist/styles/tailwind.css --watch",
     "watch:sass": "sass --no-source-map --watch src/styles/:dist/styles/",
-    "format": "eslint dist/**/*.js --fix && prettier --write dist/**/*.{js,css,html} && stylelint 'src/**/*.scss' --fix && stylelint 'dist/**/*.css' --fix",
+    "build": "npm run build:sass && npm run build:tailwindcss",
+    "build:sass": "sass --no-source-map src/styles/:dist/styles/ && prettier --write dist/styles/style.css && stylelint dist/styles/style.css --fix",
+    "build:tailwindcss": "tailwindcss -i ./src/tailwindcss-input.css -o ./dist/styles/tailwind.css",
+    "lint": "eslint 'dist/**/*.js' && stylelint 'src/**/*.scss' 'dist/**/*.css'",
+    "format": "eslint 'dist/**/*.js' --fix && prettier --write 'dist/**/*.{js,css,html}' && stylelint 'src/**/*.scss' 'dist/**/*.css' --fix",
     "prepare": "husky install"
   },
   "keywords": [],
