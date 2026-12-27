@@ -44,33 +44,10 @@
       margin-bottom: 32px;
     }
 
-    &::before,
-    &::after {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      display: block;
-      width: 0%;
-      height: 1px;
-      content: '';
-      background-color: rgb(255 255 255 / 100%);
-      transition: width 0.2s ease-out; // アニメーションの適用
-    }
-
-    &::before {
-      width: 100%;
-      background-color: rgb(255 255 255 / 25%);
-    }
-
-    &:hover {
-      &::after {
-        width: 100%;
-      }
-    }
+    @include hover-underline;
   }
 
   .nuv-menu-anchor {
-    // margin-bottom: 32px;
     position: relative;
     display: block;
   }
@@ -84,8 +61,7 @@
   }
 
   .svg-icon-instagram,
-  .svg-icon-envelope,
-  .svg-icon-xmark-solid {
+  .svg-icon-envelope {
     fill: white;
   }
 

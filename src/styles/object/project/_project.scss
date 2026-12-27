@@ -1,9 +1,3 @@
-.p-main {
-  padding-right: math.div(1vw, 12) * 100;
-  padding-left: math.div(1vw, 12) * 100;
-  margin-left: math.div(2vw, 12) * 100;
-}
-
 .p-header-sticky__button-container {
   position: fixed;
   top: 0;
@@ -34,7 +28,7 @@
 .p-header-sticky__button .p-header-sticky__button-bar {
   /* アニメーションの設定 */
   position: absolute;
-  left: (14px + 2);
+  left: 16px;
   display: inline-block;
   width: 50%;
   height: 1px;
@@ -66,9 +60,8 @@
 }
 
 .p-header-sticky__button.is-active .p-header-sticky__button-bar:nth-of-type(2) {
-  opacity: 0;
-
   /* 真ん中の線は透過 */
+  opacity: 0;
 }
 
 .p-header-sticky__button.is-active .p-header-sticky__button-bar:nth-of-type(3) {

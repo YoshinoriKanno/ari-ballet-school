@@ -10,10 +10,6 @@
     }
   }
 
-  .p-studio__paragraph {
-    margin-top: 12px;
-  }
-
   .p-studio__map-container {
     position: relative;
     width: 100%;
@@ -29,53 +25,5 @@
       width: 100%;
       height: 100%;
     }
-  }
-
-  .p-studio__rental {
-    padding-top: 32px;
-
-    // background-color: rgba(255, 255, 255, .1);
-    // padding: 16px;
-    margin-top: 32px;
-    border-top: 1px solid rgb(255 255 255 / 35%);
-  }
-
-  .p-studio__fee {
-    margin-top: 32px;
-
-    @include mq-cdt(tablet) {
-      // padding: 16px 0;
-    }
-  }
-
-  .p-studio__address {
-    // font-size: 14px;
-  }
-
-  .p-studio__fee-table-container {
-    padding-right: 8px;
-    padding-left: 8px;
-    margin-top: 16px;
-    background-color: rgb(255 255 255 / 15%);
-
-    @include mq-cdt(mobile-l) {
-      display: table;
-    }
-
-    @include mq-cdt(tablet) {
-      display: block;
-    }
-
-    @include mq-cdt(laptop) {
-      display: table;
-    }
-  }
-
-  td {
-    padding: 8px;
-    font-size: 14px;
-    line-height: 1;
-
-    // border-bottom: 1px solid rgb(255 255 255 / 35%);
   }
 }

@@ -9,25 +9,6 @@
 
   .p-header-sticky__logos {
     display: block;
-
-    // 90度回転
-    // transform: rotate(-90deg);
-
-    /* 回転の基点を左上に設定 */
-    // transform-origin: top left;
-
-    grid-template-rows: unset;
-    grid-template-columns: auto auto;
-
-    // display: grid;
-
-    // height: 58px;
-    // grid-template-rows: auto auto;
-    gap: 16px;
-    align-items: center;
-    justify-content: start;
-    width: 200px;
-    width: unset;
   }
 
   .p-header-sticky__logo-container {
@@ -42,7 +23,6 @@
     position: absolute;
     bottom: 0;
     left: $elms-width;
-    width: $logo-height;
     width: max-content;
     max-width: unset;
     height: auto;
@@ -50,7 +30,6 @@
     font-weight: 100;
     line-height: 1;
     transform: rotate(-90deg);
-    transform-origin: top left;
     transform-origin: bottom left;
   }
 

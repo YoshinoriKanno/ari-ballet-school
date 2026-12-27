@@ -28,7 +28,7 @@
       content: '|';
     }
 
-    // 3つ目の要素で改行
+    // 2つごとに改行
     &:nth-child(2n)::after {
       white-space: pre;
       content: '\A';
@@ -48,39 +48,8 @@
     }
   }
 
-  .l-footer__links-note {
-    margin-top: 20px;
-    margin-right: -1em;
-    margin-left: -1em;
-    font-size: 10px;
-    text-align: center;
-
-    @include mq-cdt(laptop-l) {
-      font-size: 12px;
-    }
-  }
-
   .l-footer__container {
     padding-bottom: 20px;
-  }
-
-  .l-footer__note {
-    margin-left: 1em;
-    font-size: 10px;
-    text-indent: -1em;
-
-    @include mq-cdt(laptop-l) {
-      font-size: 12px;
-    }
-  }
-
-  .l-footer__note-list {
-    margin-top: 0.5em;
-
-    // 最初の要素は上のマージンを表示しない
-    &:first-child {
-      margin-top: 0;
-    }
   }
 
   .l-footer__copy-right {

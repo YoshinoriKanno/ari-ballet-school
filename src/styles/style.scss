@@ -5,7 +5,6 @@
 // ==========================================================================
 
 @import 'foundation/variables';
-@import 'foundation/function';
 @import 'foundation/mixin';
 @import 'foundation/base';
 
@@ -24,9 +23,7 @@
 // Component
 // -----------------------------------------------------------------
 
-@import 'object/component/button';
 @import 'object/component/component';
-@import 'object/component/cta';
 @import 'object/component/heading';
 
 // -----------------------------------------------------------------
@@ -37,9 +34,7 @@
 @import 'object/project/concept';
 @import 'object/project/header-sticky';
 @import 'object/project/hero';
-@import 'object/project/kids-classes';
 @import 'object/project/loading';
-@import 'object/project/masthead';
 @import 'object/project/nav';
 @import 'object/project/nav-full-screen';
 @import 'object/project/profile';
@@ -53,9 +48,3 @@
 // -----------------------------------------------------------------
 
 @import 'object/utility/utility';
-
-// @import 'object/utility/align';
-// @import 'object/utility/clearfix';
-// @import 'object/utility/margin';
-// @import 'object/utility/position';
-// @import 'object/utility/size';

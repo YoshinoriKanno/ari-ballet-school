@@ -10,7 +10,6 @@
   }
 
   @include mq-cdt(mobile-l) {
-    margin-bottom: 64px;
     font-size: 36px;
   }
 
@@ -51,8 +50,4 @@
   @include mq-cdt(laptop) {
     line-height: 1;
   }
-}
-
-.c-heading-h5 {
-  font-size: 18px;
 }
