@@ -28,24 +28,6 @@
     <link rel="icon" href="favicons/favicon.ico" />
     <link rel="shortcut icon" href="favicons/favicon.ico" />
 
-    <!-- CSS glide ================================ -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.2.0/css/glide.core.min.css"
-      integrity="sha512-YQlbvfX5C6Ym6fTUSZ9GZpyB3F92hmQAZTO5YjciedwAaGRI9ccNs4iw2QTCJiSPheUQZomZKHQtuwbHkA9lgw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.2.0/css/glide.theme.min.css"
-      integrity="sha512-wCwx+DYp8LDIaTem/rpXubV/C1WiNRsEVqoztV0NZm8tiTvsUeSlA/Uz02VTGSiqfzAHD4RnqVoevMcRZgYEcQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
-    <link rel="stylesheet" href="styles/micromodal.css" />
-
     <!-- CSS ================================ -->
     <link rel="stylesheet" href="styles/style.css?t-202404292317" />
     <link rel="stylesheet" href="styles/tailwind.css?t-202404292317" />
@@ -63,7 +45,7 @@
 
     <section class="p-hero">
       <img src="images/hero.webp" alt="" width="2880" height="3840" class="p-hero__image" />
-      <svg id="" data-name="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248.27 178.24" class="p-hero__logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248.27 178.24" class="p-hero__logo">
         <defs>
           <style>
             .cls-1 {
@@ -127,7 +109,7 @@
     <div class="content-below-hero">
       <div class="js-scroll-arrow l-wrapper">
         <header class="l-header-sticky p-header-sticky">
-          <div class="">
+          <div>
             <div class="p-header-sticky__container">
               <a href="#" class="p-header-sticky__logos">
                 <h1 class="p-header-sticky__logo-container">
@@ -376,7 +358,7 @@
             <h2 class="c-heading-h2">Instructor Profile</h2>
             <div class="p-profile__grid">
               <img src="images/profile.webp" alt="" width="700" height="1042" class="p-profile__image" />
-              <div class="">
+              <div>
                 <h3 class="c-heading-h3">塚田亜里</h3>
                 <p class="p-profile__paragraph">3歳より松山バレエ学校にてバレエを始める。 在学中より「ドン・キホーテ」「くるみ割り人形」ペルミバレエ団「眠れる森の美女」等に子役として参加。</p>
                 <p class="p-profile__paragraph">18歳から、松山バレエ団にて「シンデレラ」「新・白鳥の湖」「コッペリア」「くるみ割り人形」等、参加。</p>
@@ -413,29 +395,10 @@
               </div>
             </div>
           </section>
-          <!-- Modal ============================== -->
-          <!-- <div class="modal micromodal-slide" id="modal-1" aria-hidden="true">
-            <div class="modal__overlay" tabindex="-1" data-micromodal-close>
-              <div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
-                <header class="modal__header">
-                  <h2 class="modal__title" id="modal-1-title">Micromodal</h2>
-                  <button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
-                </header>
-                <main class="modal__content" id="modal-1-content">
-                  <p>Try hitting the <code>tab</code> key and notice how the focus stays within the modal itself. Also, <code>esc</code> to close modal.</p>
-                </main>
-                <footer class="modal__footer">
-                  <button class="modal__btn modal__btn-primary">Continue</button>
-                  <button class="modal__btn" data-micromodal-close aria-label="Close this dialog window">Close</button>
-                </footer>
-              </div>
-            </div>
-          </div>
-          <button class="no-underline bg-dark-green bn br2 dib f6 grow ph4 pv3 white" data-micromodal-trigger="modal-1" role="button">Demo Modal</button> -->
           <!-- Footer ============================== -->
           <footer class="l-footer">
             <div class="l-footer__links">
-              <div class="">
+              <div>
                 <ul class="l-footer__links-row">
                   <li class="l-footer__links-col"><a href="#a-concept">Concept</a></li>
                   <li class="l-footer__links-col"><a href="#a-kids-classes">Kids Classes</a></li>
@@ -462,21 +425,6 @@
     <div id="loading">
       <img src="images/logo.svg" alt="" class="loading__logo" />
     </div>
-    <script src="scripts/match-height.js"></script>
-    <script>
-      window.addEventListener('resize', function () {
-        MatchHeight.update();
-      });
-      MatchHeight.reset();
-    </script>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script> -->
-
-    <!-- Micromodal ================================ -->
-    <script src="https://cdn.jsdelivr.net/npm/micromodal/dist/micromodal.min.js"></script>
-    <script>
-      MicroModal.init();
-    </script>
-
     <!-- split-type ================================ -->
     <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
 
@@ -486,6 +434,5 @@
     <script src="./scripts/gsap.js"></script>
 
     <script src="scripts/script.js" type="module"></script>
-    <script></script>
   </body>
 </html>
